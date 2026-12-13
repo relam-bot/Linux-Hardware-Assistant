@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant User
+    participant CLI
+    participant Ollama
+    participant Inspector
+    User->>CLI: Hardware question
+    CLI->>Ollama: Question and tool definitions
+    Ollama-->>CLI: Approved function name
+    CLI->>Inspector: Call fixed Python inspector
+    Inspector->>Inspector: Run fixed read-only command or read proc/sys
+    Inspector-->>CLI: Normalized JSON
+    CLI->>Ollama: Tool result
+    Ollama-->>CLI: Grounded answer
+    CLI-->>User: Plain-language response

@@ -1,0 +1,17 @@
+flowchart TD
+    U[User question] --> CLI[Python CLI]
+    CLI --> LLM[Local Ollama model]
+    LLM -->|Tool call request| G[Strict allow-list]
+    G --> CPU[CPU inspector]
+    G --> MEM[Memory inspector]
+    G --> DISK[Storage inspector]
+    G --> GPU[GPU inspector]
+    G --> MB[Motherboard inspector]
+    CPU --> J[Normalized JSON]
+    MEM --> J
+    DISK --> J
+    GPU --> J
+    MB --> J
+    J --> LLM
+    LLM --> A[Natural-language answer]
+    A --> U
